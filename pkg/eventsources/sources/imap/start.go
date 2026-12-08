@@ -227,7 +227,9 @@ func (el *EventListener) fetchNew(ctx context.Context, c *imapclient.Client, dis
 		UID:           true,
 		InternalDate:  true,
 		BodyStructure: &imap.FetchItemBodyStructure{},
-		BodySection:   []*imap.FetchItemBodySection{{}},
+		// Peek: the server sets \Seen on a non-peek body fetch, which
+		// would mark a message read even when the dispatch below fails.
+		BodySection:   []*imap.FetchItemBodySection{{Peek: true}},
 	}
 
 	messages, err := c.Fetch(uidSet, fetchOpts).Collect()
