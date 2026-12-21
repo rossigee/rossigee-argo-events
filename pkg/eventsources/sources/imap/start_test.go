@@ -444,3 +444,13 @@ func TestEventListener_Attachments(t *testing.T) {
 		t.Fatal("timeout waiting for attachment event")
 	}
 }
+
+func TestTextBody(t *testing.T) {
+	got := textBody([]byte("hello\x00world\x01\r\nnext\tline\x7f"))
+	assert.Equal(t, "helloworld\r\nnext\tline", got, "control characters are dropped, tab and newlines kept")
+	assert.Equal(t, "", textBody(nil))
+	assert.Equal(t, "héllo", textBody([]byte("héllo")), "valid UTF-8 is kept")
+	assert.Contains(t, textBody([]byte{'a', 0xff, 'b'}), "\uFFFD", "an invalid byte becomes the replacement rune")
+	long := bytes.Repeat([]byte("x"), maxBodyBytes+10)
+	assert.Len(t, textBody(long), maxBodyBytes, "the body is bounded")
+}

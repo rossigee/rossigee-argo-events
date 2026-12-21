@@ -27,6 +27,7 @@ import (
 	"net/mail"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/emersion/go-imap/v2"
 	"github.com/emersion/go-imap/v2/imapclient"
@@ -307,9 +308,9 @@ func (el *EventListener) processMessage(ctx context.Context, msg *imapclient.Fet
 				headers[k] = v
 			}
 			b, _ := io.ReadAll(mr.Body)
-			body = string(b)
+			body = textBody(b)
 		} else {
-			body = string(data)
+			body = textBody(data)
 		}
 		break
 	}
@@ -444,4 +445,33 @@ func decodeTransfer(encoding string, data []byte) ([]byte, error) {
 	default:
 		return data, fmt.Errorf("unknown transfer encoding: %s", encoding)
 	}
+}
+
+// maxBodyBytes bounds the body an IMAP event carries. The workflow that reads
+// it keeps 100k characters, and the eventbus refuses an event above 1MiB
+const maxBodyBytes = 512 << 10
+
+// textBody makes a MIME body safe to carry as JSON text: NUL and the other
+// control characters (tab, CR and LF excepted) are dropped, so the binary
+// parts of a multipart message neither break the event nor the workflow that
+// reads it, and the result is valid UTF-8 at most maxBodyBytes long.
+func textBody(b []byte) string {
+	if len(b) > maxBodyBytes {
+		b = b[:maxBodyBytes]
+	}
+	var sb strings.Builder
+	sb.Grow(len(b))
+	for len(b) > 0 {
+		r, size := utf8.DecodeRune(b)
+		b = b[size:]
+		switch {
+		case r == '\t' || r == '\n' || r == '\r':
+			sb.WriteRune(r)
+		case r < 0x20 || r == 0x7f:
+			// A control character of a binary part: dropped.
+		default:
+			sb.WriteRune(r)
+		}
+	}
+	return sb.String()
 }
