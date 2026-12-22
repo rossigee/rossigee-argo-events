@@ -5,7 +5,9 @@ on:
       - "master"
       - "release-*"
   pull_request:
-    branches: [master]
+    branches:
+      - "master"
+      - "release-*"
 
 permissions:
   contents: read
@@ -17,13 +19,13 @@ jobs:
     timeout-minutes: 7
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Golang
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Restore go build cache
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
@@ -44,13 +46,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Golang
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Restore go build cache
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
@@ -71,13 +73,13 @@ jobs:
       GOPATH: /home/runner/go
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Golang
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Restore go build cache
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
@@ -94,6 +96,9 @@ jobs:
     timeout-minutes: 25
     env:
       KUBECONFIG: /home/runner/.kubeconfig
+      # Kubernetes version the E2E tests run against, kept in step with the
+      # k8s.io client libraries. Updated by Renovate (see renovate.json).
+      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -104,13 +109,13 @@ jobs:
           - driver: kafka
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Golang
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Restore go build cache
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
@@ -124,7 +129,7 @@ jobs:
           https://raw.githubusercontent.com/rancher/k3d/main/install.sh | bash &
       - name: Create k3d cluster
         run: |
-          k3d cluster create e2e
+          k3d cluster create e2e --image "$K3S_IMAGE"
           mkdir -p ~/.kube
           k3d kubeconfig get e2e > ~/.kube/argo-events-e2e-config
       - name: Install Argo Events

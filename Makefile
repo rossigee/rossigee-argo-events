@@ -1,4 +1,4 @@
-SHELL:=/bin/bash
+SHELL:=/usr/bin/env bash
 
 PACKAGE=github.com/argoproj/argo-events
 CURRENT_DIR=$(shell pwd)
@@ -184,7 +184,7 @@ start: image
 	kubectl -n argo-events wait -lapp.kubernetes.io/part-of=argo-events --for=condition=Ready --timeout 60s pod --all
 
 $(GOPATH)/bin/golangci-lint:
-	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b `go env GOPATH`/bin v2.15.0
+	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b `go env GOPATH`/bin v2.16.0
 
 .PHONY: lint
 lint: $(GOPATH)/bin/golangci-lint
