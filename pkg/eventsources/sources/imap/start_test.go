@@ -45,22 +45,24 @@ const (
 	usernameKey     = "username"
 	passwordKey     = "password"
 	testHostAddress = "mail.example.com:993"
+	testEventSource = "test-event-source"
+	testEventName   = "test-event"
 )
 
 func TestEventListener_GetEventSourceName(t *testing.T) {
 	listener := &EventListener{
-		EventSourceName: "test-event-source",
-		EventName:       "test-event",
+		EventSourceName: testEventSource,
+		EventName:       testEventName,
 	}
-	assert.Equal(t, "test-event-source", listener.GetEventSourceName())
+	assert.Equal(t, testEventSource, listener.GetEventSourceName())
 }
 
 func TestEventListener_GetEventName(t *testing.T) {
 	listener := &EventListener{
-		EventSourceName: "test-event-source",
-		EventName:       "test-event",
+		EventSourceName: testEventSource,
+		EventName:       testEventName,
 	}
-	assert.Equal(t, "test-event", listener.GetEventName())
+	assert.Equal(t, testEventName, listener.GetEventName())
 }
 
 func TestEventListener_GetEventSourceType(t *testing.T) {
