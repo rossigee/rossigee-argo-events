@@ -25,11 +25,11 @@ import (
 // Interface provides access to all the informers in this group version.
 type Interface interface {
 	// EventBus returns a EventBusInformer.
-	EventBus() TypedEventBusInformer
+	EventBus() EventBusInformer
 	// EventSources returns a EventSourceInformer.
-	EventSources() TypedEventSourceInformer
+	EventSources() EventSourceInformer
 	// Sensors returns a SensorInformer.
-	Sensors() TypedSensorInformer
+	Sensors() SensorInformer
 }
 
 type version struct {
@@ -43,17 +43,17 @@ func New(f internalinterfaces.SharedInformerFactory, namespace string, tweakList
 	return &version{factory: f, namespace: namespace, tweakListOptions: tweakListOptions}
 }
 
-// EventBus returns a TypedEventBusInformer.
-func (v *version) EventBus() TypedEventBusInformer {
+// EventBus returns a EventBusInformer.
+func (v *version) EventBus() EventBusInformer {
 	return &eventBusInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// EventSources returns a TypedEventSourceInformer.
-func (v *version) EventSources() TypedEventSourceInformer {
+// EventSources returns a EventSourceInformer.
+func (v *version) EventSources() EventSourceInformer {
 	return &eventSourceInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// Sensors returns a TypedSensorInformer.
-func (v *version) Sensors() TypedSensorInformer {
+// Sensors returns a SensorInformer.
+func (v *version) Sensors() SensorInformer {
 	return &sensorInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }

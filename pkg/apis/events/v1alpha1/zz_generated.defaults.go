@@ -39,19 +39,6 @@ func RegisterDefaults(scheme *runtime.Scheme) error {
 
 func SetObjectDefaults_EventSource(in *EventSource) {
 	if in.Spec.Template != nil {
-		if in.Spec.Template.Container != nil {
-			for i := range in.Spec.Template.Container.Env {
-				a := &in.Spec.Template.Container.Env[i]
-				if a.ValueFrom != nil {
-					if a.ValueFrom.FileKeyRef != nil {
-						if a.ValueFrom.FileKeyRef.Optional == nil {
-							var ptrVar1 bool = false
-							a.ValueFrom.FileKeyRef.Optional = &ptrVar1
-						}
-					}
-				}
-			}
-		}
 		for i := range in.Spec.Template.Volumes {
 			a := &in.Spec.Template.Volumes[i]
 			if a.VolumeSource.ISCSI != nil {
@@ -117,19 +104,6 @@ func SetObjectDefaults_EventSourceList(in *EventSourceList) {
 
 func SetObjectDefaults_Sensor(in *Sensor) {
 	if in.Spec.Template != nil {
-		if in.Spec.Template.Container != nil {
-			for i := range in.Spec.Template.Container.Env {
-				a := &in.Spec.Template.Container.Env[i]
-				if a.ValueFrom != nil {
-					if a.ValueFrom.FileKeyRef != nil {
-						if a.ValueFrom.FileKeyRef.Optional == nil {
-							var ptrVar1 bool = false
-							a.ValueFrom.FileKeyRef.Optional = &ptrVar1
-						}
-					}
-				}
-			}
-		}
 		for i := range in.Spec.Template.Volumes {
 			a := &in.Spec.Template.Volumes[i]
 			if a.VolumeSource.ISCSI != nil {

@@ -12049,6 +12049,29 @@ Defaults to 1MB
 
 </tr>
 
+<tr>
+
+<td>
+
+<code>clientAdvertise</code></br> <em> string </em>
+</td>
+
+<td>
+
+<em>(Optional)</em>
+<p>
+
+ClientAdvertise is the “host:port” that the NATS servers advertise to
+clients, written as the “client_advertise” option of the server
+configuration. Set it when clients reach the servers through an address
+other than the pod IPs, for example a load balancer. See
+<a href="https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings">https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings</a>.
+</p>
+
+</td>
+
+</tr>
+
 </tbody>
 
 </table>
@@ -16950,6 +16973,30 @@ Username required for ACL style authentication if any.
 
 </tr>
 
+<tr>
+
+<td>
+
+<code>url</code></br> <em>
+<a href="https://v1-18.docs.kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#secretkeyselector-v1-core">
+Kubernetes core/v1.SecretKeySelector </a> </em>
+</td>
+
+<td>
+
+<em>(Optional)</em>
+<p>
+
+URL refers to a secret holding a Redis connection URL,
+e.g. redis://user:password@host:<sup>6379</sup>⁄<sub>0</sub>, or
+rediss:// to connect over TLS. It can’t be combined with HostAddress,
+Password, Username or DB.
+</p>
+
+</td>
+
+</tr>
+
 </tbody>
 
 </table>
@@ -17194,6 +17241,30 @@ Filter
 <p>
 
 Username required for ACL style authentication if any.
+</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+<code>url</code></br> <em>
+<a href="https://v1-18.docs.kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#secretkeyselector-v1-core">
+Kubernetes core/v1.SecretKeySelector </a> </em>
+</td>
+
+<td>
+
+<em>(Optional)</em>
+<p>
+
+URL refers to a secret holding a Redis connection URL,
+e.g. redis://user:password@host:<sup>6379</sup>⁄<sub>0</sub>, or
+rediss:// to connect over TLS. It can’t be combined with HostAddress,
+Password, Username or DB.
 </p>
 
 </td>
@@ -18437,6 +18508,27 @@ Filter
 
 Endpoint configures connection to a specific SNS endpoint instead of
 Amazons servers
+</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+<code>stsEndpoint</code></br> <em> string </em>
+</td>
+
+<td>
+
+<em>(Optional)</em>
+<p>
+
+STSEndpoint configures connection to a specific STS endpoint instead of
+Amazons servers, used to assume RoleARN and to exchange a web identity
+token for credentials
 </p>
 
 </td>

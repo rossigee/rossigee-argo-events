@@ -1773,6 +1773,13 @@ message JetStreamBus {
   // Maximum number of bytes in a message payload, 0 means unlimited. Defaults to 1MB
   // +optional
   optional string maxPayload = 19;
+
+  // ClientAdvertise is the "host:port" that the NATS servers advertise to clients, written as the
+  // "client_advertise" option of the server configuration. Set it when clients reach the servers
+  // through an address other than the pod IPs, for example a load balancer.
+  // See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.
+  // +optional
+  optional string clientAdvertise = 20;
 }
 
 message JetStreamConfig {
@@ -2591,6 +2598,11 @@ message RedisEventSource {
   // Username required for ACL style authentication if any.
   // +optional
   optional string username = 10;
+
+  // URL refers to a secret holding a Redis connection URL, e.g. redis://user:password@host:6379/0,
+  // or rediss:// to connect over TLS. It can't be combined with HostAddress, Password, Username or DB.
+  // +optional
+  optional .k8s.io.api.core.v1.SecretKeySelector url = 11;
 }
 
 // RedisStreamEventSource describes an event source for
@@ -2636,6 +2648,11 @@ message RedisStreamEventSource {
   // Username required for ACL style authentication if any.
   // +optional
   optional string username = 10;
+
+  // URL refers to a secret holding a Redis connection URL, e.g. redis://user:password@host:6379/0,
+  // or rediss:// to connect over TLS. It can't be combined with HostAddress, Password, Username or DB.
+  // +optional
+  optional .k8s.io.api.core.v1.SecretKeySelector url = 11;
 }
 
 // ResourceEventSource refers to a event-source for K8s resource related events.
@@ -2815,6 +2832,11 @@ message SNSEventSource {
   // Endpoint configures connection to a specific SNS endpoint instead of Amazons servers
   // +optional
   optional string endpoint = 10;
+
+  // STSEndpoint configures connection to a specific STS endpoint instead of Amazons servers,
+  // used to assume RoleARN and to exchange a web identity token for credentials
+  // +optional
+  optional string stsEndpoint = 11;
 }
 
 // SQSEventSource refers to event-source for AWS SQS related events
